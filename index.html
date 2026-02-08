@@ -2,119 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Plan Options</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Insurance Menu</title>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
 
-<!-- TOP BAR -->
-<header class="topbar">
-  <span class="back">← Back</span>
-  <div class="logo">logopipsum</div>
-</header>
-
-<!-- STEPS -->
-<div class="steps">
-  <div class="step active">Get Quote</div>
-  <div class="line"></div>
-  <div class="step active">Plan Option</div>
-  <div class="line"></div>
-  <div class="step">Travellers</div>
-  <div class="line"></div>
-  <div class="step">Payment</div>
-</div>
-
-<!-- SUMMARY -->
-<div class="summary">
-  <p><strong>Destination(s):</strong> Australia</p>
-  <p><strong>Dates:</strong> 04/11/2025 – 13/11/2025</p>
-  <p><strong>Traveller Ages:</strong> 23 <a href="#">Edit</a></p>
-</div>
-
-<!-- PLANS -->
-<section class="plans">
-
-  <!-- EMPTY LEFT SPACE -->
-  
-
-  <!-- VOYAGER -->
-  <div class="plan active">
-    <div class="icon dark">D</div>
-    <h3>VOYAGER</h3>
-    <p class="from">From $17.37</p>
-    <h2>$15.98</h2>
-    <span>Total Cost</span>
-
-    <table>
-      <tr><td>Cancellation or trip interruption</td><td>$1,000</td></tr>
-      <tr><td>Luggage and personal effects</td><td>$500</td></tr>
-      <tr><td>Travel Delay</td><td class="na">not available</td></tr>
-      <tr><td>Personal Liability</td><td class="na">not available</td></tr>
-    </table>
-
-    
-    <button class="btn gold" data-plan="voyager-plus">CHOOSE PLAN</button>
-   
-
-
-    <a href="#">View Policy Information</a>
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="menu">
+  <div class="menu-header">
+    <div class="logo">
+      <span class="logo-icon">D</span>
+      <span class="logo-text">logoipsum</span>
+    </div>
+    <button class="close-btn" onclick="closeMenu()">×</button>
   </div>
 
-  <!-- VOYAGER PLUS -->
-  <div class="plan">
-    <div class="icon gold">D</div>
-    <h3>VOYAGER PLUS</h3>
-    <p class="from">From $44.94</p>
-    <h2 class="gold-text">$41.34</h2>
-    <span>Total Cost</span>
+  <ul class="menu-list">
+    <li class="active">
+      <div class="menu-item" onclick="toggleSubMenu()">
+        <span>Travel Insurance</span>
+        <span class="arrow">⌃</span>
+      </div>
+      <ul class="submenu" id="submenu">
+        <li>Plans</li>
+        <li>Upgrades</li>
+        <li>Traveller Type</li>
+        <li>Trip Type</li>
+        <li>Benefits</li>
+      </ul>
+    </li>
 
-    <table>
-      <tr><td>Cancellation or trip interruption</td><td>$4,000</td></tr>
-      <tr><td>Luggage and personal effects</td><td>$1,000</td></tr>
-      <tr><td>Travel Delay</td><td>$1,000</td></tr>
-      <tr><td>Personal Liability</td><td>$2,500,000</td></tr>
-    </table>
+    <li>Emergency Assistance</li>
+    <li>
+      <div class="menu-item">
+        <span>Customer Service</span>
+        <span class="arrow">⌄</span>
+      </div>
+    </li>
+  </ul>
+</div>
 
-    <button class="btn gold">CHOOSE PLAN</button>
-    <a href="#">View Policy Information</a>
-  </div>
+<!-- Demo button -->
+<button class="open-btn" onclick="openMenu()">☰ Open Menu</button>
 
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2025 Logo Ipsum. All Rights Reserved.</p>
-  <p>Privacy Policy | Terms & Conditions</p>
-</footer>
-
+<script src="script.js"></script>
 </body>
 </html>
-<script>
-  const plans = document.querySelectorAll('.plan');
-  const buttons = document.querySelectorAll('.btn');
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      plans.forEach(p => p.classList.remove('active'));
-      btn.closest('.plan').classList.add('active');
-
-      // Step move (visual)
-      document.querySelectorAll('.step')[2].classList.add('active');
-
-      alert("Plan selected. Moving to Travellers step.");
-    });
-    const toast = document.getElementById('toast');
-toast.classList.add('show');
-
-setTimeout(() => {
-  toast.classList.remove('show');
-}, 2000);
-
-  });
-</script>
-
-<div id="toast">Plan selected successfully</div>
-
-
