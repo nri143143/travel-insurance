@@ -1,69 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Travel Insurance</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <title>Plan Options</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<!-- ================= HEADER ================= -->
-<header class="header">
-  <div class="logo">logopipsum</div>
 
-  <nav class="nav">
-    <a href="#">Travel Insurance</a>
-    <a href="#">Emergency Assistance</a>
-    <a href="#">Customer Service</a>
-  </nav>
+<!-- TOP BAR -->
+<header class="topbar">
+  <span class="back">← Back</span>
+  <div class="logo">logopipsum</div>
 </header>
 
-<!-- ================= HERO SECTION ================= -->
-<section class="hero">
-  <div class="overlay"></div>
+<!-- STEPS -->
+<div class="steps">
+  <div class="step active">Get Quote</div>
+  <div class="line"></div>
+  <div class="step active">Plan Option</div>
+  <div class="line"></div>
+  <div class="step">Travellers</div>
+  <div class="line"></div>
+  <div class="step">Payment</div>
+</div>
 
-  <div class="hero-content">
-    <p class="subtitle">BREAKING THE LIMITS OF TRADITIONAL TRAVEL INSURANCE</p>
-    <h1>Find the Right Plan for You</h1>
+<!-- SUMMARY -->
+<div class="summary">
+  <p><strong>Destination(s):</strong> Australia</p>
+  <p><strong>Dates:</strong> 04/11/2025 – 13/11/2025</p>
+  <p><strong>Traveller Ages:</strong> 23 <a href="#">Edit</a></p>
+</div>
 
-    <!-- FORM CARD -->
-    <div class="form-card">
+<!-- PLANS -->
+<section class="plans">
 
-      <div class="trip-type">
-        <button class="active">Single Trip</button>
-        <button>Multi Trip</button>
-      </div>
+  <!-- EMPTY LEFT SPACE -->
+  
 
-      <label>Where are you travelling?</label>
-      <select>
-        <option>Type or choose your destinations</option>
-      </select>
+  <!-- VOYAGER -->
+  <div class="plan active">
+    <div class="icon dark">D</div>
+    <h3>VOYAGER</h3>
+    <p class="from">From $17.37</p>
+    <h2>$15.98</h2>
+    <span>Total Cost</span>
 
-      <div class="tags">
-        <span>Australia ✕</span>
-        <span>Bali (Indonesia) ✕</span>
-        <span>Canada ✕</span>
-      </div>
+    <table>
+      <tr><td>Cancellation or trip interruption</td><td>$1,000</td></tr>
+      <tr><td>Luggage and personal effects</td><td>$500</td></tr>
+      <tr><td>Travel Delay</td><td class="na">not available</td></tr>
+      <tr><td>Personal Liability</td><td class="na">not available</td></tr>
+    </table>
 
-      <label>When do you leave?</label>
-      <input type="date">
+    
+    <button class="btn gold" data-plan="voyager-plus">CHOOSE PLAN</button>
+   
 
-      <label>When do you return?</label>
-      <input type="date">
 
-      <label>Current age of all Travellers?</label>
-      <div class="age-box">
-        <input type="text" placeholder="Age">
-        <button>+</button>
-      </div>
-
-      <input type="text" placeholder="Promo Code">
-
-      <button class="quote-btn">GET A QUOTE</button>
-    </div>
+    <a href="#">View Policy Information</a>
   </div>
+
+  <!-- VOYAGER PLUS -->
+  <div class="plan">
+    <div class="icon gold">D</div>
+    <h3>VOYAGER PLUS</h3>
+    <p class="from">From $44.94</p>
+    <h2 class="gold-text">$41.34</h2>
+    <span>Total Cost</span>
+
+    <table>
+      <tr><td>Cancellation or trip interruption</td><td>$4,000</td></tr>
+      <tr><td>Luggage and personal effects</td><td>$1,000</td></tr>
+      <tr><td>Travel Delay</td><td>$1,000</td></tr>
+      <tr><td>Personal Liability</td><td>$2,500,000</td></tr>
+    </table>
+
+    <button class="btn gold">CHOOSE PLAN</button>
+    <a href="#">View Policy Information</a>
+  </div>
+
 </section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Logo Ipsum. All Rights Reserved.</p>
+  <p>Privacy Policy | Terms & Conditions</p>
+</footer>
 
 </body>
 </html>
+<script>
+  const plans = document.querySelectorAll('.plan');
+  const buttons = document.querySelectorAll('.btn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      plans.forEach(p => p.classList.remove('active'));
+      btn.closest('.plan').classList.add('active');
+
+      // Step move (visual)
+      document.querySelectorAll('.step')[2].classList.add('active');
+
+      alert("Plan selected. Moving to Travellers step.");
+    });
+    const toast = document.getElementById('toast');
+toast.classList.add('show');
+
+setTimeout(() => {
+  toast.classList.remove('show');
+}, 2000);
+
+  });
+</script>
+
+<div id="toast">Plan selected successfully</div>
+
+
